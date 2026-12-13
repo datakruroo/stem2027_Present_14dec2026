@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STEM Education 2027 Teaser v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#F05023;--aub:#3A0D4A;--night:#1B0E22;--ivory:#FFF8EE;--peach:#F99A5B;--navy:#0D1B2A}
+html,body{margin:0;background:#1B0E22;overflow:hidden}
+#glyphs,#cap{display:none!important}
+#fade{background:#1B0E22!important}
+#stage{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--night);transform-origin:0 0;font-family:Inter,sans-serif}
+.abs{position:absolute;left:0;top:0}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#bg{background:radial-gradient(110% 95% at 35% 40%,#2B1336 0%,#1B0E22 55%,#140A19 100%)}
+#vig{background:radial-gradient(120% 120% at 50% 50%,transparent 55%,rgba(8,3,10,.55) 100%)}
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin-bottom:-.14em}
+.mask>span{display:inline-block;will-change:transform}
+
+/* scene 3 lines */
+.kin{position:absolute;font:italic 600 92px/1.08 "Playfair Display",serif;color:var(--ivory)}
+.kin em{font-style:italic;color:var(--peach)}
+#k1{left:150px;top:140px}
+#k2{right:150px;bottom:150px;text-align:right}
+
+/* scene 4 */
+#logoNeg{position:absolute;width:760px;left:580px;top:285px}
+#title{position:absolute;left:0;width:1920px;top:560px;text-align:center}
+#title .kick{display:block;font:600 24px Inter;letter-spacing:.5em;color:#FFCDB0;margin-bottom:26px;padding-left:.5em}
+#title .h{display:block;font:600 104px/1.08 "Playfair Display",serif;color:var(--ivory)}
+#title .s{display:block;font:italic 500 44px/1.3 "Playfair Display",serif;color:#E9DCEB;margin-top:30px}
+#title .s b{font-weight:500;transition:none}
+
+/* scene 5 */
+#ivory{background:linear-gradient(135deg,#FFFBF5 0%,#FFF8EE 55%,#FCEFE2 100%)}
+#edge{position:absolute;left:0;top:0;width:4000px;height:6px;background:var(--orange);transform-origin:0 50%}
+.hdr{position:absolute;left:150px;top:110px;font:600 20px Inter;letter-spacing:.38em;color:rgba(58,13,74,.65)}
+#date{position:absolute;left:142px;top:170px;font:800 236px/1 Inter;color:var(--aub);letter-spacing:-.03em}
+#month{position:absolute;left:152px;top:430px;font:700 88px/1 Inter;color:var(--orange);letter-spacing:.14em}
+#rule{position:absolute;left:152px;top:572px;width:140px;height:4px;background:var(--orange);transform-origin:0 50%}
+#pin{position:absolute;left:142px;top:640px}
+#venue{position:absolute;left:250px;top:636px}
+#venue .a{display:block;font:700 62px/1.1 Inter;color:var(--aub)}
+#venue .b{display:block;font:500 42px/1.3 Inter;color:#5F5868;margin-top:6px}
+#meta{position:absolute;left:252px;top:812px;font:600 22px Inter;letter-spacing:.28em;color:#868C96}
+#meta i{font-style:normal;color:var(--orange)}
+
+/* scene 6 */
+#hosts{position:absolute;left:0;top:0;width:1720px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:20px;box-sizing:border-box}
+#hosts .kiao{height:150px;margin-bottom:70px}
+#hosts .cols{display:flex;align-items:stretch;gap:84px}
+#hosts .col{display:flex;flex-direction:column;align-items:center;width:540px}
+#hosts .vdiv{width:2px;background:linear-gradient(#EADBD400,#E2CCC3 18%,#E2CCC3 82%,#EADBD400)}
+#hosts .lab{display:flex;align-items:center;gap:20px;font:700 21px Inter;letter-spacing:.42em;color:var(--orange);margin-bottom:36px}
+#hosts .lab span{padding-left:.42em}
+#hosts .lab i{display:block;width:54px;height:2px;background:#E5CFC6}
+#hosts .fac{height:236px}
+#hosts .ora{display:flex;flex-direction:column;align-items:center;margin-bottom:30px}
+#hosts .ora b{font:700 38px/1.2 Inter;color:var(--aub)}
+#hosts .ora span{font:500 28px/1.4 Inter;color:#5F5868}
+#hosts .stp{height:128px}
+
+/* scene 7 */
+#end{position:absolute;left:0;top:0;width:1760px;height:1080px}
+#endLogo{position:absolute;width:520px;left:620px;top:150px}
+#sd{position:absolute;left:0;width:1760px;top:520px;text-align:center;font:800 62px Inter;letter-spacing:.32em;color:var(--orange);padding-left:.32em}
+#sdl{position:absolute;left:0;width:1760px;top:615px;text-align:center;font:600 38px Inter;color:var(--aub)}
+#url{position:absolute;left:0;width:1760px;top:700px;text-align:center;font:600 44px Inter;color:var(--navy);letter-spacing:.01em}
+#endHosts{position:absolute;left:0;width:1760px;top:880px;display:flex;justify-content:center;align-items:center;gap:40px}
+#endHosts img{height:92px}
+#endHosts .vb{width:2px;height:70px;background:#D9C9C3}
+#endHosts .ehs{height:70px}
+
+/* captions */
+#cap{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:max-content;max-width:1500px;text-align:center;font:600 40px/1.4 Inter;color:#fff;background:rgba(14,7,18,.78);padding:12px 30px;border-radius:12px;display:none}
+#fade{background:#000}
+/* ===== 9:16 portrait overrides ===== */
+#stage.P{width:1080px;height:1920px}
+#stage.P .full{width:1080px;height:1920px}
+.pbr{display:none}
+#stage.P .pbr{display:inline}
+#stage.P .lsep{display:none}
+#stage.P .kin{font-size:88px}
+#stage.P #k1{left:80px;top:250px}
+#stage.P #k2{right:80px;bottom:440px}
+#stage.P #logoNeg{width:860px;left:110px;top:672px}
+#stage.P #title{width:1080px;top:960px;padding:0 50px;box-sizing:border-box}
+#stage.P #title .kick{font-size:24px}
+#stage.P #title .h{font-size:112px;line-height:1.06}
+#stage.P #title .s{font-size:42px;margin-top:30px}
+#stage.P .hdr{left:90px;top:330px;width:880px;line-height:1.7}
+#stage.P #date{left:82px;top:450px;font-size:250px}
+#stage.P #month{left:92px;top:730px;font-size:92px}
+#stage.P #rule{left:92px;top:870px}
+#stage.P #pin{left:82px;top:950px}
+#stage.P #venue{left:190px;top:946px}
+#stage.P #venue .a{font-size:60px}
+#stage.P #venue .b{font-size:44px}
+#stage.P #meta{left:92px;top:1150px;width:860px;line-height:1.9}
+#stage.P #hosts{width:1080px;height:1920px;padding-bottom:220px;box-sizing:border-box}
+#stage.P #hosts .kiao{height:236px;margin-bottom:84px}
+#stage.P #hosts .cols{flex-direction:column;align-items:center;gap:68px}
+#stage.P #hosts .col{width:900px}
+#stage.P #hosts .vdiv{width:520px;height:2px;background:linear-gradient(90deg,#EADBD400,#E2CCC3 18%,#E2CCC3 82%,#EADBD400)}
+#stage.P #hosts .lab{font-size:24px;gap:24px;margin-bottom:40px}
+#stage.P #hosts .lab i{width:80px}
+#stage.P #hosts .fac{height:270px}
+#stage.P #hosts .ora{margin-bottom:38px}
+#stage.P #hosts .ora b{font-size:48px}
+#stage.P #hosts .ora span{font-size:36px}
+#stage.P #hosts .stp{height:170px}
+#stage.P #end{width:1080px;height:1920px}
+#stage.P #endLogo{width:640px;left:220px;top:470px}
+#stage.P #sd{width:1080px;top:930px;font-size:60px}
+#stage.P #sdl{width:1080px;top:1030px;font-size:42px;line-height:1.4}
+#stage.P #url{width:1080px;top:1180px;font-size:48px}
+#stage.P #endHosts{width:1080px;top:1340px}
+#stage.P #cap{bottom:290px;max-width:920px;font-size:42px}
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- DARK WORLD -->
+  <div id="dark" class="full">
+    <div id="bg" class="full"></div>
+    <canvas id="parts" class="full" width="1920" height="1080"></canvas>
+    <svg id="world" class="full" viewBox="0 0 1920 1080">
+      <defs>
+        <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <radialGradient id="sparkG"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".18" stop-color="#FFB27A"/><stop offset=".45" stop-color="#F05023" stop-opacity=".55"/><stop offset="1" stop-color="#F05023" stop-opacity="0"/></radialGradient>
+        <radialGradient id="flashG"><stop offset="0" stop-color="#FFF3EA" stop-opacity=".95"/><stop offset=".3" stop-color="#F99A5B" stop-opacity=".55"/><stop offset="1" stop-color="#F05023" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="cam">
+        <g id="glyphs"></g>
+        <path id="trailGlow" fill="none" stroke="#F05023" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".35" filter="url(#blur6)"/>
+        <path id="trail" fill="none" stroke="#F36A3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="trail2Glow" fill="none" stroke="#F99A5B" stroke-width="16" stroke-linecap="round" opacity=".35" filter="url(#blur6)"/>
+        <path id="trail2" fill="none" stroke="#F99A5B" stroke-width="4.5" stroke-linecap="round"/>
+        <circle id="head2" r="46" fill="url(#sparkG)"/>
+      </g>
+      <circle id="flash" cx="960" cy="540" r="0" fill="url(#flashG)"/>
+      <circle id="ring" cx="960" cy="540" r="0" fill="none" stroke="#F99A5B" stroke-width="3"/>
+      <circle id="ignite" cx="960" cy="540" r="0" fill="url(#flashG)"/>
+      <circle id="head" r="60" fill="url(#sparkG)"/>
+    </svg>
+
+    <!-- scene 3 old layer (wiped by planes) -->
+    <div id="old" class="full">
+      <div class="kin" id="k1"><span class="mask"><span>Research</span></span><br><span class="mask"><span>meets <em>practice.</em></span></span></div>
+      <div class="kin" id="k2"><span class="mask"><span>Ideas become</span></span><br><span class="mask"><span><em>impact.</em></span></span></div>
+    </div>
+
+    <!-- scene 4 new layer (revealed by planes) -->
+    <div id="neu" class="full">
+      <img id="logoNeg" src="assets/logo_negative.svg" alt="">
+      <div id="title">
+        <span class="kick">INTERNATIONAL CONFERENCE</span>
+        <span class="h"><span class="mask"><span>Reimagining</span></span> <span class="mask"><span>STEM</span></span> <span class="mask"><span>Education</span></span></span>
+        <span class="s">Connecting <b id="w1">Research</b>, <b id="w2">Innovation</b>, and <b id="w3">Sustainable Futures</b></span>
+      </div>
+    </div>
+    <div id="vig" class="full"></div>
+  </div>
+
+  <!-- IVORY WORLD -->
+  <div id="ivory" class="full">
+    <div id="dateBlock" class="full">
+      <div class="hdr">STEM EDUCATION 2027 · INTERNATIONAL CONFERENCE</div>
+      <div id="date"><span class="mask"><span>01</span></span><span class="mask"><span style="color:#F05023">–</span></span><span class="mask"><span>02</span></span></div>
+      <div id="month"><span class="mask"><span>APRIL 2027</span></span></div>
+      <div id="rule"></div>
+      <svg id="pin" width="90" height="110" viewBox="0 0 90 110"><path id="pinP" pathLength="1" d="M45 104 C45 104 8 66 8 41 A37 37 0 0 1 82 41 C82 66 45 104 45 104 Z" fill="none" stroke="#F05023" stroke-width="5" stroke-linejoin="round"/><circle id="pinC" pathLength="1" cx="45" cy="41" r="13" fill="none" stroke="#F05023" stroke-width="5"/></svg>
+      <div id="venue"><span class="mask"><span class="a">Chulalongkorn University</span></span><br><span class="mask"><span class="b">Bangkok, Thailand</span></span></div>
+      <div id="meta">13.74° N · 100.53° E &nbsp;<i>/</i>&nbsp; IN-PERSON CONFERENCE</div>
+    </div>
+    <div id="hosts">
+      <img class="kiao" src="assets/chula_logo_pink.png" alt="Chulalongkorn University">
+      <div class="cols">
+        <div class="col c1"><div class="lab"><i></i><span>HOSTED BY</span><i></i></div><img class="fac" src="assets/faculty_t.png" alt="Faculty of Education, Chulalongkorn University"></div>
+        <div class="vdiv"></div>
+        <div class="col c2"><div class="lab"><i></i><span>SUPPORTED BY</span><i></i></div><div class="ora"><b>Office of Research Affairs</b><span>Chulalongkorn University</span></div><img class="stp" src="assets/stemplatform_t.png" alt="STEM Education Chula Platform"></div>
+      </div>
+    </div>
+    <div id="end">
+      <img id="endLogo" src="assets/logo_main.svg" alt="">
+      <div id="sd">SAVE THE DATE</div>
+      <div id="sdl">1–2 April 2027<span class="lsep"> · </span><br class="pbr">Chulalongkorn University, Bangkok</div>
+      <div id="url">stem2027.edu.chula.ac.th</div>
+      <div id="endHosts"><img src="assets/faculty_t.png" alt=""><div class="vb"></div><img class="ehs" src="assets/stemplatform_t.png" alt=""></div>
+    </div>
+    <div id="edge"></div>
+  </div>
+
+  <!-- PLANES (Prism Torch) -->
+  <svg id="planes" class="full" viewBox="0 0 1920 1080"><g id="pg"></g></svg>
+  <!-- end underline + bookend spark -->
+  <svg id="top" class="full" viewBox="0 0 1920 1080">
+    <defs><radialGradient id="sparkG2"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".2" stop-color="#FFB27A"/><stop offset=".5" stop-color="#F05023" stop-opacity=".5"/><stop offset="1" stop-color="#F05023" stop-opacity="0"/></radialGradient></defs>
+    <line id="ul" x1="0" y1="0" x2="0" y2="0" stroke="#F05023" stroke-width="5" stroke-linecap="round"/>
+    <circle id="endSpark" r="34" fill="url(#sparkG2)"/>
+  </svg>
+  <div id="cap"></div>
+  <div id="fade" class="full"></div>
+</div>
+
+<script>
+(() => {
+const PORT=new URLSearchParams(location.search).has('portrait');
+const W=PORT?1080:1920,H=PORT?1920:1080,C={x:W/2,y:H/2};
+if(PORT){document.getElementById('stage').classList.add('P');document.querySelectorAll('svg.full').forEach(e=>e.setAttribute('viewBox',`0 0 ${W} ${H}`));const cv=document.getElementById('parts');cv.width=W;cv.height=H;}
+const FW=W+480, FH=H+420;
+const A=48*Math.PI/180;
+const U={x:Math.cos(A),y:-Math.sin(A)};   // along planes, up-right
+const N={x:Math.sin(A),y:Math.cos(A)};    // normal, toward bottom-right
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const E={io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, out:x=>1-Math.pow(1-x,3), out5:x=>1-Math.pow(1-x,5), in:x=>x*x*x,
+  sine:x=>-(Math.cos(Math.PI*x)-1)/2};
+const r=(t,a,b,e=E.io)=>e(cl((t-a)/(b-a)));          // progress 0..1
+const lerp=(a,b,p)=>a+(b-a)*p;
+const DUR=47.2;
+
+// ---------- head motion: speed profile integrated ----------
+const T0=4.0, TSTOP=12.2;
+function speed(t){
+  if(t<T0) return 0;
+  if(t<T0+.5) return lerp(0,900,E.out((t-T0)/.5));
+  if(t<T0+1.2) return lerp(900,430,E.io((t-T0-.5)/.7));
+  if(t<10.6) return 430;
+  if(t<TSTOP) return lerp(430,0,E.sine((t-10.6)/(TSTOP-10.6)));
+  return 0;
+}
+const DT=1/240, STAB=[]; {let s=0; for(let t=0;t<=DUR+1;t+=DT){STAB.push(s); s+=speed(t)*DT;}}
+const sAt=t=>STAB[Math.min(STAB.length-1,Math.max(0,Math.round(t/DT)))];
+const SEND=sAt(TSTOP+.1);
+const wob=s=>{const e=Math.sin(Math.PI*cl(s/SEND)); return 70*Math.sin(2*Math.PI*s/1500)*e;};
+const Hw=s=>({x:C.x+U.x*s+N.x*wob(s), y:C.y+U.y*s+N.y*wob(s)});           // head in world
+const camAt=t=>{const s=sAt(t), w=wob(s)*.6; return {x:U.x*s+N.x*w, y:U.y*s+N.y*w};};
+const creep=t=>({x:U.x*9*t, y:U.y*9*t});
+
+function trailD(s0,s1){
+  if(s1-s0<1) return '';
+  let d=''; const n=Math.max(2,Math.ceil((s1-s0)/10));
+  for(let i=0;i<=n;i++){const p=Hw(lerp(s0,s1,i/n)); d+=(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1);}
+  return d;
+}
+
+// ---------- particles ----------
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const R=rng(7), PARTS=[...Array(170)].map(()=>({x:R()*FW,y:R()*FH,z:.12+R()*.88,ph:R()*6.28,c:R()<.75?'255,236,220':'249,154,91'}));
+const ctx=$('parts').getContext('2d');
+function drawParts(t,cam){
+  ctx.clearRect(0,0,W,H);
+  for(const p of PARTS){
+    const k=.35+p.z*.9;
+    let x=((p.x - cam.x*k)%FW+FW)%FW-240, y=((p.y - cam.y*k)%FH+FH)%FH-210;
+    const a=(.06+.42*p.z)*(.65+.35*Math.sin(t*1.3+p.ph));
+    const rad=.5+2.1*p.z;
+    ctx.beginPath(); ctx.fillStyle=`rgba(${p.c},${a.toFixed(3)})`; ctx.arc(x,y,rad,0,6.283); ctx.fill();
+  }
+}
+
+// ---------- glyphs ----------
+const GLY=[
+ {t:4.85, side:-1, cap:'QUESTION', svg:`<path pathLength="1" d="M-64,-72 C-64,-150 64,-150 64,-72 C64,-18 0,-14 0,44"/><circle class="dot" cx="0" cy="96" r="10"/><path pathLength="1" class="thin" d="M-170,170 H170"/>`},
+ {t:6.95, side:1, cap:'IDEA', svg:`<ellipse pathLength="1" rx="155" ry="54"/><ellipse pathLength="1" rx="155" ry="54" transform="rotate(60)"/><ellipse pathLength="1" rx="155" ry="54" transform="rotate(120)"/><circle class="dot" r="16"/>`},
+ {t:8.8, side:-1, cap:'ACTION', svg:`<path pathLength="1" d="M-150,70 Q-75,38 0,70 Q75,38 150,70 V150 Q75,118 0,150 Q-75,118 -150,150 Z M0,70 V150"/><circle pathLength="1" cx="0" cy="-70" r="60" class="b"/><path pathLength="1" class="b" d="M-24,-14 H24 M-18,2 H18"/><path pathLength="1" class="b o" d="M-16,-62 l8,-14 l8,14 l8,-14 l8,14"/><path pathLength="1" class="b o" d="M0,-160 V-182 M-78,-128 l-16,-14 M78,-128 l16,-14 M-98,-60 h-22 M98,-60 h22"/>`}
+];
+const gWrap=$('glyphs');
+GLY.forEach((g,i)=>{
+  const s=sAt(g.t+.35), h=Hw(s), off=g.side*250;
+  g.x=h.x+N.x*off; g.y=h.y+N.y*off;
+  const el=document.createElementNS('http://www.w3.org/2000/svg','g');
+  el.setAttribute('transform',`translate(${g.x.toFixed(1)} ${g.y.toFixed(1)})`);
+  el.innerHTML=`<g class="gl" fill="none" stroke="#FFF1E4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${g.svg}</g><text y="${g.cap==='ACTION'?236:236}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" letter-spacing="11" fill="#FFB27A">${g.cap}</text>`;
+  gWrap.appendChild(el); g.el=el;
+  g.paths=[...el.querySelectorAll('path,ellipse,circle:not(.dot)')];
+  g.paths.forEach(p=>{p.setAttribute('stroke-dasharray','1 1'); if(p.classList.contains('o')) p.setAttribute('stroke','#F05023'); if(p.classList.contains('thin')){p.setAttribute('stroke-width','2');p.setAttribute('opacity','.5');}});
+  g.dots=[...el.querySelectorAll('.dot')]; g.dots.forEach(d=>{d.setAttribute('fill','#F05023');d.setAttribute('stroke','none');});
+  g.txt=el.querySelector('text');
+});
+
+// ---------- planes ----------
+const BANDS=[[0,170,'#5E1D4D'],[200,120,'#E04F2A'],[330,95,'#F99A5B'],[435,95,'#8A1F66'],[540,190,'#4A0F52']];
+const STACK=730;
+const pg=$('pg');
+pg.innerHTML=BANDS.map(()=>`<rect/>`).join('');
+const rects=[...pg.children];
+
+// half-plane clip: keep points with sign*(N·(p-C) - k) <= 0
+function half(k,sign=1,P=C){
+  const pts=[[0,0],[W,0],[W,H],[0,H]], f=p=>sign*((p[0]-P.x)*N.x+(p[1]-P.y)*N.y-k), out=[];
+  for(let i=0;i<4;i++){const a=pts[i],b=pts[(i+1)%4],fa=f(a),fb=f(b);
+    if(fa<=0) out.push(a);
+    if((fa<0&&fb>0)||(fa>0&&fb<0)){const q=fa/(fa-fb); out.push([a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q]);}}
+  if(out.length<3) return 'polygon(0 0,0 0,0 0)';
+  return 'polygon('+out.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+}
+
+// ---------- screen-space choreography helper ----------
+function move(el,t,tin,tout,{dist=70,drift=7,dur=.9,base=''}={}){
+  const a=E.out(cl((t-tin)/dur)), b=tout==null?0:E.in(cl((t-tout)/.6));
+  const d=dist*(1-a) - dist*b - drift*Math.max(0,t-tin);
+  el.style.opacity=(a*(1-b)).toFixed(3);
+  el.style.transform=`translate(${(U.x*d).toFixed(1)}px,${(U.y*d).toFixed(1)}px) ${base}`;
+}
+function maskIn(span,t,tin,dur=.7){ span.style.transform=`translateY(${(110*(1-E.out5(cl((t-tin)/dur)))).toFixed(1)}%)`; }
+const vis=(el,on)=>{el.style.display=on?'':'none';};
+
+// ---------- captions ----------
+const CAPS=[[0.6,4.7,'Every breakthrough in learning begins with a single spark.'],
+ [4.9,11.3,'A question in a classroom. An idea in a lab.\nA teacher willing to try something new.'],
+ [12.4,16.7,'When research meets practice, ideas become impact.'],
+ [18.2,23.3,'STEM Education 2027.\nReimagining STEM Education:'],
+ [23.4,27.8,'connecting research, innovation,\nand sustainable futures.'],
+ [28.6,35.3,'Join us on the first and second of April, 2027,\nat Chulalongkorn University, in Bangkok, Thailand.'],
+ [37.4,41.2,'Hosted by the Faculty of Education,\nChulalongkorn University.'],
+ [42.6,44.2,'Save the date.']];
+const SUBS=new URLSearchParams(location.search).has('subs');
+const cap=$('cap'); cap.style.whiteSpace='pre-line';
+
+// ---------- refs ----------
+const head=$('head'), head2=$('head2'), trail=$('trail'), trailGlow=$('trailGlow'), trail2=$('trail2'), trail2Glow=$('trail2Glow');
+const camG=$('cam'), flash=$('flash'), ring=$('ring'), ignite=$('ignite');
+const k1=$('k1'), k2=$('k2'), k1m=[...k1.querySelectorAll('.mask>span')], k2m=[...k2.querySelectorAll('.mask>span')];
+const old=$('old'), neu=$('neu'), logoNeg=$('logoNeg'), title=$('title'), kick=title.querySelector('.kick'), tw=[...title.querySelectorAll('.h .mask>span')], sub=title.querySelector('.s');
+const ivory=$('ivory'), edge=$('edge');
+const dateBlock=$('dateBlock'), dm=[...$('date').querySelectorAll('.mask>span')], mm=$('month').querySelector('.mask>span'), rule=$('rule');
+const pinP=$('pinP'), pinC=$('pinC'), vm=[...$('venue').querySelectorAll('.mask>span')], meta=$('meta'), hdr=dateBlock.querySelector('.hdr');
+[pinP,pinC].forEach(p=>p.setAttribute('stroke-dasharray','1 1'));
+const hosts=$('hosts'), hostKids=[hosts.querySelector('.kiao'),...hosts.querySelectorAll('.col, .vdiv')];
+const end=$('end'), endLogo=$('endLogo'), sd=$('sd'), sdl=$('sdl'), url=$('url'), endHosts=$('endHosts');
+const ul=$('ul'), endSpark=$('endSpark'), fade=$('fade');
+
+function render(t){
+  // ===== camera =====
+  const cam=camAt(t), cr=creep(t), camT={x:cam.x+cr.x, y:cam.y+cr.y};
+  camG.setAttribute('transform',`translate(${(-camT.x).toFixed(1)} ${(-camT.y).toFixed(1)})`);
+  drawParts(t,camT);
+
+  // ===== scene 1: spark =====
+  const s=sAt(t), hp=Hw(s);
+  const hx=hp.x-camT.x, hy=hp.y-camT.y;
+  const breath=t<3.4 ? 1+.28*Math.sin(Math.PI*cl((t-1.1)/2.2)) : 1;
+  let hs = lerp(.15,1,r(t,.2,1.3,E.out))*breath;
+  hs *= 1+ .7*Math.exp(-Math.pow((t-3.75)/.22,2));            // ignite pulse
+  const headOn = 1 - r(t,12.25,12.6);
+  head.setAttribute('cx',hx.toFixed(1)); head.setAttribute('cy',hy.toFixed(1));
+  head.setAttribute('r',(60*hs).toFixed(1)); head.style.opacity=(r(t,.2,1.0)*headOn).toFixed(3);
+  ignite.setAttribute('cx',C.x); ignite.setAttribute('cy',C.y);
+  const ig=r(t,3.6,4.5,E.out); ignite.setAttribute('r',(40+520*ig).toFixed(1)); ignite.style.opacity=(t<3.6?0:(1-ig)*.8).toFixed(3);
+
+  // ===== scene 2: trail + glyphs =====
+  const trailOp = 1 - r(t,12.7,13.5);
+  const d = t>T0 ? trailD(Math.max(0,s-5200),s) : '';
+  trail.setAttribute('d',d); trailGlow.setAttribute('d',d);
+  trail.style.opacity=trailGlow.style.opacity=trailOp;
+  for(const g of GLY){
+    const p=r(t,g.t,g.t+1.25,E.io);
+    const on = t>g.t-.1 && t<13.6;
+    vis(g.el,on); if(!on) continue;
+    g.paths.forEach((pa,i)=>{const isB=pa.classList.contains('b'); const pp=isB? r(t,g.t+.95,g.t+2.0,E.io): p; pa.setAttribute('stroke-dashoffset',(1-pp).toFixed(4));});
+    g.dots.forEach(dd=>dd.setAttribute('r',(dd.getAttribute('cy')==='96'?10:16)*E.out(r(t,g.t+.9,g.t+1.3))));
+    g.txt.style.opacity=r(t,g.t+.7,g.t+1.3);
+    // screen x for fade-out as it leaves
+    const sx=g.x-camT.x, sy=g.y-camT.y;
+    const leave=cl((sx-60)/380)*cl((H+80-sy)/300);
+    g.el.style.opacity=(Math.min(1,leave)*trailOp).toFixed(3);
+  }
+
+  // ===== scene 3: second line + meeting =====
+  const meet=Hw(sAt(TSTOP));
+  const p2=r(t,11.1,TSTOP,E.out);
+  const startD=1700, curD=lerp(startD,0,p2);
+  const showL2 = t>11.1;
+  vis(trail2,showL2); vis(trail2Glow,showL2); vis(head2,showL2 && t<12.5);
+  if(showL2){
+    const a={x:meet.x+U.x*startD, y:meet.y+U.y*startD}, b={x:meet.x+U.x*curD, y:meet.y+U.y*curD};
+    const dd=`M${a.x.toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+    trail2.setAttribute('d',dd); trail2Glow.setAttribute('d',dd);
+    trail2.style.opacity=trail2Glow.style.opacity=trailOp;
+    head2.setAttribute('cx',b.x.toFixed(1)); head2.setAttribute('cy',b.y.toFixed(1));
+    head2.style.opacity=1-r(t,12.2,12.45);
+  }
+  const fl=r(t,TSTOP,TSTOP+.9,E.out);
+  const mx=meet.x-camT.x, my=meet.y-camT.y;
+  [flash,ring].forEach(c=>{c.setAttribute('cx',mx.toFixed(1)); c.setAttribute('cy',my.toFixed(1));});
+  flash.setAttribute('r',(700*fl).toFixed(1)); flash.style.opacity=(t<TSTOP?0:(1-fl)).toFixed(3);
+  ring.setAttribute('r',(560*fl).toFixed(1)); ring.style.opacity=(t<TSTOP?0:(1-fl)*.9).toFixed(3);
+
+  // ===== planes =====
+  // unfold 12.25 -> 13.4 at center (thin), slide to rest 16.5 -> 17.9, thickness .5 -> 1
+  const slide=r(t,16.5,17.9,E.io);
+  const unf=r(t,12.25,13.3,E.out);
+  const F0=PORT?.36:.5; const f=slide>0 ? lerp(F0,1,slide) : F0*unf;
+  const REST=760;
+  const off=lerp(-STACK*f/2, REST, slide);
+  // anchor: meeting point during scene 3, glide to frame centre while sliding
+  const PA={x:lerp(mx,C.x,slide), y:lerp(my,C.y,slide)};
+  pg.setAttribute('transform',`translate(${PA.x.toFixed(1)} ${PA.y.toFixed(1)}) rotate(-48)`);
+  BANDS.forEach((b,i)=>{
+    const L=3400*E.out(cl((t-12.25-i*.06)/.9));
+    const rc=rects[i];
+    rc.setAttribute('x',(-L/2).toFixed(1)); rc.setAttribute('width',L.toFixed(1));
+    rc.setAttribute('y',(off+b[0]*f).toFixed(1)); rc.setAttribute('height',(b[1]*f).toFixed(1));
+    rc.setAttribute('fill',b[2]);
+  });
+  const restDrift = 6*Math.sin(t*.35);  // gentle breathing once at rest
+  if(t>17.9) pg.setAttribute('transform',`translate(${(C.x+N.x*restDrift).toFixed(1)} ${(C.y+N.y*restDrift).toFixed(1)}) rotate(-48)`);
+  $('planes').style.opacity = t<12.25?0:1;
+
+  // ===== scene 3 text (old layer) =====
+  vis(old, t>12.3 && t<18.2);
+  k1m.forEach((sp,i)=>maskIn(sp,t,12.55+i*.25,.8));
+  k1.style.opacity=1-r(t,15.9,16.4);
+  k1.style.transform=`translate(${(-U.x*10*Math.max(0,t-12.5)).toFixed(1)}px,${(-U.y*10*Math.max(0,t-12.5)).toFixed(1)}px)`;
+  k2m.forEach((sp,i)=>maskIn(sp,t,14.75+i*.25,.8));
+  k2.style.transform=`translate(${(-U.x*10*Math.max(0,t-14.5)).toFixed(1)}px,${(-U.y*10*Math.max(0,t-14.5)).toFixed(1)}px)`;
+  old.style.clipPath = t<16.5 ? 'none' : half(off+STACK*f, -1, PA);
+
+  // ===== scene 4: logo + title (new layer) =====
+  vis(neu, t>16.4 && t<29.2);
+  neu.style.clipPath = t<17.95 ? half(off,1,PA) : 'none';
+  const lu=r(t,19.9,20.9,E.io);
+  const ls=lerp(1,.6,lu)*lerp(1,1.025,r(t,17.4,19.9,E.sine));
+  const dr=-6*Math.max(0,t-17.5);
+  logoNeg.style.transform=`translate(${(U.x*dr).toFixed(1)}px,${(lerp(0,PORT?-360:-300,lu)+U.y*dr).toFixed(1)}px) scale(${ls.toFixed(4)})`;
+  title.style.transform=`translate(${(U.x*dr).toFixed(1)}px,${(U.y*dr).toFixed(1)}px)`;
+  kick.style.opacity=r(t,20.45,21.15); kick.style.letterSpacing=lerp(.8,.5,r(t,20.45,21.65,E.out))+'em';
+  tw.forEach((sp,i)=>maskIn(sp,t,20.85+i*.2,.85));
+  sub.style.opacity=r(t,22.9,23.6); sub.style.transform=`translateY(${lerp(18,0,r(t,22.9,23.8,E.out))}px)`;
+  [['w1',23.5],['w2',25.0],['w3',26.1]].forEach(([id,tt])=>{const p=r(t,tt,tt+.5); $(id).style.color=p>0?`rgb(${Math.round(lerp(233,249,p))},${Math.round(lerp(220,154,p))},${Math.round(lerp(235,91,p))})`:'';});
+
+  // ===== scene 5: ivory sweep =====
+  const iv=r(t,27.5,28.7,E.io);
+  const kI=lerp(-1150,1250,iv);
+  ivory.style.display = t<27.5?'none':'';
+  ivory.style.clipPath = iv>=1?'none':half(kI,1);
+  // leading edge bar
+  const ex=C.x+N.x*kI - U.x*2000, ey=C.y+N.y*kI - U.y*2000;
+  edge.style.display = (iv>0&&iv<1)?'':'none';
+  edge.style.transform=`translate(${ex.toFixed(1)}px,${(ey-3).toFixed(1)}px) rotate(-48deg)`;
+
+  vis(dateBlock, t>27.9 && t<37.6);
+  move(hdr,t,28.4,36.6,{dist:40});
+  const dtr=-7*Math.max(0,t-28.6);
+  $('date').style.transform=$('month').style.transform=`translate(${(U.x*dtr).toFixed(1)}px,${(U.y*dtr).toFixed(1)}px)`;
+  dm.forEach((sp,i)=>maskIn(sp,t,29.25+i*.16,.8));
+  maskIn(mm,t,30.3,.8);
+  rule.style.transform=`translate(${(U.x*dtr).toFixed(1)}px,${(U.y*dtr).toFixed(1)}px) scaleX(${E.out(r(t,30.9,31.7))})`;
+  const pinT=r(t,31.7,32.5,E.io);
+  pinP.setAttribute('stroke-dashoffset',(1-pinT).toFixed(4)); pinC.setAttribute('stroke-dashoffset',(1-r(t,32.3,32.8)).toFixed(4));
+  $('pin').style.transform=$('venue').style.transform=`translate(${(U.x*dtr).toFixed(1)}px,${(U.y*dtr).toFixed(1)}px)`;
+  maskIn(vm[0],t,32.0,.8); maskIn(vm[1],t,33.6,.8);
+  move(meta,t,34.4,null,{dist:30});
+  const ex5=E.in(r(t,36.6,37.3));
+  dateBlock.style.opacity=1-ex5;
+  dateBlock.style.transform=`translate(${(-U.x*90*ex5).toFixed(1)}px,${(-U.y*90*ex5).toFixed(1)}px)`;
+
+  // ===== scene 6: hosts =====
+  vis(hosts, t>36.9 && t<42.4);
+  hostKids.forEach((k,i)=>move(k,t,37.05+i*.16,41.5,{dist:60,drift:6}));
+
+  // ===== scene 7: end card =====
+  vis(end, t>41.6);
+  move(endLogo,t,41.75,null,{dist:60,drift:2.5});
+  move(sd,t,42.45,null,{dist:40,drift:2.5});
+  sd.style.letterSpacing=lerp(.5,.32,E.out(r(t,42.45,43.6)))+'em';
+  move(sdl,t,42.8,null,{dist:40,drift:2.5});
+  move(url,t,43.05,null,{dist:40,drift:2.5});
+  move(endHosts,t,43.6,null,{dist:30,drift:2.5});
+  // underline drawn by a travelling spark (bookend)
+  const uw=PORT?560:520, ux0=(PORT?540:880)-uw/2, uy=PORT?1258:772;
+  const up=r(t,43.3,44.4,E.io);
+  const drift7=-2.5*Math.max(0,t-43.05);
+  const ox=U.x*drift7, oy=U.y*drift7;
+  ul.setAttribute('x1',(ux0+ox).toFixed(1)); ul.setAttribute('y1',(uy+oy).toFixed(1));
+  ul.setAttribute('x2',(ux0+uw*up+ox).toFixed(1)); ul.setAttribute('y2',(uy+oy).toFixed(1));
+  ul.style.opacity = t<43.3?0:1;
+  const spOn = t>43.25 ? Math.min(r(t,43.25,43.5), 1-r(t,45.4,46.3)) : 0;
+  endSpark.setAttribute('cx',(ux0+uw*up+ox).toFixed(1)); endSpark.setAttribute('cy',(uy+oy).toFixed(1));
+  endSpark.setAttribute('r',(34*(1+.25*Math.sin(t*5))*(1-.6*r(t,45.4,46.3))).toFixed(1));
+  endSpark.style.opacity=spOn.toFixed(3);
+
+  // ===== captions =====
+  if(SUBS){ let c=''; for(const [a,b,x] of CAPS) if(t>=a&&t<b) c=x; cap.textContent=c; cap.style.display=c?'block':'none'; }
+
+  // ===== fades =====
+  fade.style.opacity=Math.max(1-r(t,0,.6), r(t,46.6,47.2)).toFixed(3);
+}
+
+
+// audience words (as in the CFP clip): each appears beside the comet head as it passes, then drifts and fades
+const AUD=[[5.0,'RESEARCHERS',-1,-44],[6.3,'EDUCATORS',1,74],[7.6,'PRACTITIONERS',-1,70],[8.9,'STUDENTS',1,-48]].map(([tw,w,side,dy])=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg','text');
+  el.setAttribute('text-anchor', side<0 ? 'end' : 'start'); el.setAttribute('font-family','Inter, sans-serif'); el.setAttribute('font-weight','600');
+  el.setAttribute('font-size','22'); el.setAttribute('letter-spacing','8'); el.setAttribute('font-weight','500'); el.setAttribute('fill','#F2D6C4');
+  el.style.opacity=0; el.textContent=w; $('world').appendChild(el);
+  const c=camAt(tw), cr=creep(tw), h=Hw(sAt(tw));
+  const x=h.x-c.x-cr.x, y=h.y-c.y-cr.y;
+  return {tw,el,x:x+(side<0?-50:50),y:y+dy};
+});
+const _render=render;
+render=function(t){ _render(t);
+  for(const a of AUD){
+    const i=r(t,a.tw,a.tw+.5,E.out), o=1-r(t,a.tw+1.9,a.tw+2.6);
+    a.el.style.opacity=(i*o*.38).toFixed(3);
+    a.el.setAttribute('x',a.x.toFixed(1)); a.el.setAttribute('y',(a.y-18*r(t,a.tw,a.tw+3.2)).toFixed(1));
+  }
+};
+window.renderAt=render; window.DUR=DUR;
+window.ready=Promise.all([document.fonts.ready, ...[...document.images].map(i=>i.decode().catch(()=>{}))]);
+
+// cover loop: comet section only (no glyphs, no captions), shifted right, seamless fade at loop ends
+{
+  const st=$('stage'), A=3.0, L=8.8, F=.8;
+  const fit=()=>{const k=Math.max(innerWidth/W,innerHeight/H); const dx=innerWidth*.34; st.style.transform=`translate(${dx}px,0) scale(${k})`;}; fit(); addEventListener('resize',fit);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0=performance.now();
+  const loop=n=>{const lt=((n-t0)/1000)%L; render(reduce? A+4 : A+lt); fade.style.opacity=reduce?0:Math.max(1-lt/F,(lt-(L-F))/F,0).toFixed(3); if(!reduce) requestAnimationFrame(loop);};
+  window.ready.then(()=>requestAnimationFrame(loop));
+}
+})();
+</script>
+</body>
+</html>
